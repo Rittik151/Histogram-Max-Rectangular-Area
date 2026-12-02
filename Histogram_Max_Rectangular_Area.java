@@ -1,0 +1,23 @@
+
+
+class Histogram_Max_Rectangular_Area {
+    public static int getMaxArea(int arr[]) {
+        int n = arr.length;
+        long maxarea = 0; 
+        Stack<Integer> st = new Stack<>();
+
+        for (int i = 0; i <= n; i++) {
+            int h = (i == n) ? 0 : arr[i];
+            while (!st.isEmpty() && h < arr[st.peek()]) {
+                long height = arr[st.pop()]; 
+                long width = st.isEmpty() ? i : i - st.peek() - 1;
+                long area = height * width;
+                maxarea = Math.max(maxarea, area);
+            }
+            if (i < n) {
+                st.push(i);
+            }
+        }
+        return (int) maxarea;
+    }
+}
